@@ -1,138 +1,176 @@
-import Link from 'next/link'
 import Image from 'next/image'
-import { BookOpen, Sparkles, HeartHandshake, Sunrise, Download, ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { ScreenshotGallery } from '@/components/screenshot-gallery'
+import { BookOpen, Headphones, Highlighter, Shield, Sunrise, Flame, Music, Share2 } from 'lucide-react'
+import { site } from '@/lib/site'
 
 const features = [
   {
-    icon: BookOpen,
-    title: 'Daily Scripture',
-    desc: 'Receive a hand-picked verse each day to meditate on, morning and night.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Faith Declarations',
-    desc: 'Speak life with positive, Scripture-rooted declarations that renew your mind.',
-  },
-  {
     icon: Sunrise,
-    title: 'Guided Meditation',
-    desc: 'Quiet your spirit with gentle, focused sessions on the Word of God.',
+    title: 'A word for today',
+    desc: 'Each day opens with a scripture and a declaration built on it. Hagah reads it aloud so you can say it with your own mouth, five times over.',
   },
   {
-    icon: HeartHandshake,
-    title: 'Daily Strength',
-    desc: 'Build a rhythm of devotion that empowers you for whatever the day holds.',
+    icon: BookOpen,
+    title: 'The whole KJV, offline',
+    desc: 'All 66 books and 31,102 verses on your phone, with full-text search. No signal needed, in church, on the bus or at 3 a.m.',
+  },
+  {
+    icon: Shield,
+    title: 'Strong’s word study',
+    desc: 'Tap an underlined word to see the Hebrew or Greek behind it, from Strong’s Concordance, and what it really means.',
+  },
+  {
+    icon: Headphones,
+    title: 'Listen',
+    desc: 'Any chapter read to you verse by verse, so the Word keeps going while your hands are busy.',
+  },
+  {
+    icon: Highlighter,
+    title: 'Highlights, notes and pins',
+    desc: 'Tap a verse to highlight it in gold, rose, sky or lilac, write a note, or pin it. Find them all again in Pins.',
+  },
+  {
+    icon: Flame,
+    title: 'The War Room',
+    desc: 'A page for every battle you are fighting, with the scriptures to stand on and pray through.',
+  },
+  {
+    icon: Music,
+    title: 'Worship atmosphere',
+    desc: 'Soft piano and ambient worship tracks to play while you meditate. Built in, no streaming.',
+  },
+  {
+    icon: Share2,
+    title: 'Streaks, reminders, sharing',
+    desc: 'A daily streak to keep you coming back, gentle morning, afternoon and night reminders, and verse cards to share.',
   },
 ]
+
+function GooglePlayButton({ className = '' }: { className?: string }) {
+  return (
+    <a
+      href={site.playUrl}
+      className={`inline-flex items-center gap-3 rounded-full bg-accent px-7 py-3.5 font-semibold text-on-accent transition hover:opacity-90 ${className}`}
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 fill-current">
+        <path d="M3.6 1.8a1.5 1.5 0 0 0-.6 1.2v18a1.5 1.5 0 0 0 .6 1.2l10-10.2zm11.4 9 2.8-2.8L5.2 1.1zm0 2.4L5.2 22.9l12.6-6.9zm4-3.3-2.9 2.1 2.9 2.1 2.2-1.2a1 1 0 0 0 0-1.8z" />
+      </svg>
+      Get it on Google Play
+    </a>
+  )
+}
 
 export default function HomePage() {
   return (
     <main>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <Image
-          src="/hagah-hero-bg.png"
-          alt=""
-          aria-hidden="true"
-          fill
-          priority
-          className="object-cover opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/80 to-background" />
-        <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 py-24 text-center md:px-6 md:py-32">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-1.5 text-xs font-medium tracking-wide text-primary">
-            <Sparkles className="size-3.5" />
-            Meditation {'&'} Declaration App
-          </span>
-          <h1 className="mt-6 max-w-3xl font-serif text-5xl font-semibold leading-tight text-balance text-foreground md:text-7xl">
-            Speak Life Over Yourself
+      <section className="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-16 md:grid-cols-[1.15fr_0.85fr] md:px-6 md:pt-24">
+        <div className="text-center md:text-left">
+          <p lang="he" dir="rtl" className="font-hebrew text-6xl leading-none text-gold md:text-7xl">
+            הגה
+          </p>
+          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.35em] text-muted">
+            to meditate · to murmur · to declare
+          </p>
+          <h1 className="mt-6 font-serif text-5xl font-semibold leading-[1.05] text-balance md:text-7xl">
+            Keep the Word in your mouth, <span className="italic text-gold">day and night.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">
-            Hagah delivers daily scriptures and positive declarations so you can meditate on the
-            Word of God and walk in strength every day.
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted md:mx-0">
+            Hagah is a Bible meditation app. Read the Word, hear it, study it in the original
+            languages, and speak it over your life, every single day.
           </p>
-          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
-            <Button size="lg" className="gap-2" render={<Link href="/download" />}>
-              <Download className="size-4" />
-              Download APK
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="gap-2"
-              render={<Link href="/about" />}
-            >
-              Our Vision
-              <ArrowRight className="size-4" />
-            </Button>
+          <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row md:justify-start">
+            <GooglePlayButton />
           </div>
-          <p className="mt-12 max-w-md font-serif text-xl italic leading-relaxed text-primary/90">
-            {'\u201C'}This Book of the Law shall not depart from your mouth, but you shall meditate
-            on it day and night.{'\u201D'}
-          </p>
-          <p className="mt-2 text-sm text-muted-foreground">Joshua 1:8</p>
+          <p className="mt-4 text-xs text-muted">Free · Works offline · No account, no ads</p>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[290px]">
+          <div aria-hidden="true" className="absolute -inset-10 rounded-full bg-gold/15 blur-3xl" />
+          <picture>
+            <source srcSet="/screens/welcome-dark.jpg" media="(prefers-color-scheme: dark)" />
+            <Image
+              src="/screens/welcome-light.jpg"
+              alt="Hagah's opening screen with Joshua 1:8"
+              width={600}
+              height={1304}
+              priority
+              className="relative rounded-[2.5rem] border border-line shadow-2xl"
+            />
+          </picture>
         </div>
       </section>
 
-      {/* Mission */}
-      <section className="mx-auto max-w-3xl px-4 py-20 text-center md:px-6">
-        <h2 className="font-serif text-3xl font-semibold text-foreground md:text-4xl">Our Mission</h2>
-        <p className="mt-6 text-lg leading-relaxed text-pretty text-muted-foreground">
-          The Hebrew word <span className="font-serif italic text-primary">hagah</span> means to
-          meditate, to murmur, to ponder the Word of God until it takes root in your heart. Hagah
-          was built to help you do exactly that &mdash; turning Scripture into a daily habit that
-          strengthens, encourages, and empowers your faith.
-        </p>
+      {/* Word */}
+      <section id="word" className="scroll-mt-24 border-y border-line bg-surface">
+        <div className="mx-auto max-w-4xl px-4 py-20 text-center md:px-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Why “Hagah”?</p>
+          <blockquote className="mt-6 font-serif text-2xl italic leading-relaxed text-pretty md:text-3xl">
+            “This book of the law shall not depart out of thy mouth; but thou shalt{' '}
+            <strong className="font-semibold not-italic text-gold">meditate</strong> therein day and night,
+            that thou mayest observe to do according to all that is written therein: for then thou shalt
+            make thy way prosperous, and then thou shalt have good success.”
+          </blockquote>
+          <p className="mt-4 text-sm font-medium tracking-wide text-muted">Joshua 1:8, KJV</p>
+          <p className="mx-auto mt-10 max-w-2xl leading-relaxed text-muted">
+            The Hebrew word for “meditate” in that verse is <em className="text-ink">hagah</em> (Strong’s
+            H1897): to mutter, to murmur, to speak under your breath. Biblical meditation is not emptying
+            your mind. It is filling your mouth with what God said, again and again, until it settles in
+            your heart. That is what this app is for.
+          </p>
+        </div>
       </section>
 
       {/* Features */}
-      <section className="mx-auto max-w-6xl px-4 pb-20 md:px-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24 md:px-6">
+        <div className="max-w-2xl">
+          <h2 className="font-serif text-4xl font-semibold md:text-5xl">Everything you need to dwell in the Word</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted">
+            Quiet, focused, and built to bring you back to Scripture every day.
+          </p>
+        </div>
+        <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {features.map((f) => (
-            <div
-              key={f.title}
-              className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
-            >
-              <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <f.icon className="size-5" />
-              </div>
-              <h3 className="mt-5 font-serif text-xl font-semibold text-foreground">{f.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
+            <article key={f.title} className="bg-bg p-7">
+              <f.icon className="size-6 text-gold" aria-hidden="true" strokeWidth={1.75} />
+              <h3 className="mt-5 font-serif text-2xl font-semibold">{f.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{f.desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Promise */}
+      <section className="mx-auto max-w-6xl px-4 pb-24 md:px-6">
+        <div className="grid gap-5 md:grid-cols-3">
+          {[
+            ['Free', 'No subscription, no paywall, no premium tier.'],
+            ['Private', 'No account and no tracking. Your notes and highlights never leave your phone.'],
+            ['Offline', 'The Bible, the word study and the music are all inside the app.'],
+          ].map(([t, d]) => (
+            <div key={t} className="rounded-3xl bg-surface p-8">
+              <p className="font-serif text-3xl font-semibold text-gold">{t}</p>
+              <p className="mt-2 leading-relaxed text-muted">{d}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Screenshots */}
-      <section className="mx-auto max-w-5xl px-4 pb-24 md:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-semibold text-foreground md:text-4xl">
-            A quiet place for your soul
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-pretty text-muted-foreground">
-            Beautifully simple. Designed to keep your focus on the Word, not the screen.
-          </p>
-        </div>
-        <div className="mt-12">
-          <ScreenshotGallery />
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-4 pb-24 md:px-6">
-        <div className="rounded-3xl border border-border bg-card px-6 py-14 text-center md:px-12">
-          <h2 className="font-serif text-3xl font-semibold text-balance text-foreground md:text-4xl">
-            Begin your daily walk with Hagah
+        <div className="rounded-[2.5rem] bg-accent px-6 py-16 text-center text-on-accent">
+          <Image src="/hagah-icon.png" alt="" width={72} height={72} className="mx-auto rounded-2xl" />
+          <h2 className="mt-6 font-serif text-4xl font-semibold text-balance md:text-5xl">
+            Start meditating today
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">
-            Download the app today and start meditating on the promises of God.
+          <p className="mx-auto mt-4 max-w-xl text-lg opacity-75">
+            One verse. One declaration. Every day. Watch what the Word does in you.
           </p>
-          <Button size="lg" className="mt-8 gap-2" render={<Link href="/download" />}>
-            <Download className="size-4" />
-            Download APK
-          </Button>
+          <a
+            href={site.playUrl}
+            className="mt-8 inline-flex items-center gap-3 rounded-full bg-on-accent px-7 py-3.5 font-semibold text-accent transition hover:opacity-90"
+          >
+            Get it on Google Play
+          </a>
         </div>
       </section>
     </main>

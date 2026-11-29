@@ -1,90 +1,47 @@
-'use client'
-
 import Link from 'next/link'
 import Image from 'next/image'
-import { useState } from 'react'
-import { Menu, X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { site } from '@/lib/site'
 
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/download', label: 'Download' },
-  { href: '/contact', label: 'Contact' },
+const links = [
+  { href: '/#features', label: 'Features' },
+  { href: '/#word', label: 'The Word' },
+  { href: '/support', label: 'Support' },
   { href: '/privacy', label: 'Privacy' },
 ]
 
 export function SiteHeader() {
-  const [open, setOpen] = useState(false)
-
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <Image
-            src="/hagah-icon.png"
-            alt="Hagah app icon"
-            width={40}
-            height={40}
-            className="rounded-xl ring-1 ring-border"
-          />
-          <span className="font-serif text-2xl font-semibold tracking-wide text-primary">
-            Hagah
-          </span>
+        <Link href="/" className="flex items-center gap-3">
+          <Image src="/hagah-icon.png" alt="" width={36} height={36} className="rounded-xl" />
+          <span className="font-serif text-2xl font-semibold tracking-wide">Hagah</span>
         </Link>
-
-        <nav className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-            >
-              {link.label}
+        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className="text-sm font-medium text-muted transition-colors hover:text-ink">
+              {l.label}
             </Link>
           ))}
         </nav>
-
-        <div className="hidden md:block">
-          <Button render={<Link href="/download" />}>Download APK</Button>
-        </div>
-
-        <button
-          type="button"
-          className="text-foreground md:hidden"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
+        <a
+          href={site.playUrl}
+          className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-on-accent transition hover:opacity-90"
         >
-          {open ? <X className="size-6" /> : <Menu className="size-6" />}
-        </button>
+          Get the app
+        </a>
       </div>
-
-      {open && (
-        <nav className="border-t border-border bg-background px-4 py-4 md:hidden">
-          <ul className="flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="block rounded-md px-2 py-2 text-base font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
-                  onClick={() => setOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-            <li className="mt-2">
-              <Button
-                className="w-full"
-                render={<Link href="/download" onClick={() => setOpen(false)} />}
-              >
-                Download APK
-              </Button>
+      <nav aria-label="Main" className="border-t border-line md:hidden">
+        <ul className="mx-auto flex max-w-6xl gap-6 overflow-x-auto px-4 py-2 text-sm">
+          {links.map((l) => (
+            <li key={l.href} className="shrink-0">
+              <Link href={l.href} className="text-muted hover:text-ink">
+                {l.label}
+              </Link>
             </li>
-          </ul>
-        </nav>
-      )}
+          ))}
+        </ul>
+      </nav>
     </header>
   )
 }
