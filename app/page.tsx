@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { BookOpen, Headphones, Highlighter, Shield, Sunrise, Flame, Music, Share2 } from 'lucide-react'
+import { BookOpen, Headphones, Highlighter, Shield, Sunrise, Flame, CalendarCheck, Bell } from 'lucide-react'
 import { site } from '@/lib/site'
 
 const features = [
@@ -21,7 +21,7 @@ const features = [
   {
     icon: Headphones,
     title: 'Listen',
-    desc: 'Any chapter read to you verse by verse, so the Word keeps going while your hands are busy.',
+    desc: 'Any chapter read to you verse by verse, with soft worship music built in, so the Word keeps going while your hands are busy.',
   },
   {
     icon: Highlighter,
@@ -29,19 +29,54 @@ const features = [
     desc: 'Tap a verse to highlight it in gold, rose, sky or lilac, write a note, or pin it. Find them all again in Pins.',
   },
   {
+    icon: CalendarCheck,
+    title: 'Reading plans',
+    desc: 'Psalms in 30 days, the Gospels, Paul’s letters, the New Testament in 90 days or the whole Bible in a year. Go at your own pace.',
+  },
+  {
     icon: Flame,
     title: 'The War Room',
-    desc: 'A page for every battle you are fighting, with the scriptures to stand on and pray through.',
+    desc: 'A page for every battle you are fighting, with the scriptures to stand on, a declaration to speak and a prayer to pray.',
   },
   {
-    icon: Music,
-    title: 'Worship atmosphere',
-    desc: 'Soft piano and ambient worship tracks to play while you meditate. Built in, no streaming.',
+    icon: Bell,
+    title: 'Reminders, widget, streaks',
+    desc: 'Morning, afternoon and night reminders carry the day’s verse, a Verse of the Day widget sits on your home screen, and a streak keeps you coming back.',
+  },
+]
+
+const screens = [
+  {
+    src: '/screens/bible-light.jpg',
+    dark: '/screens/bible-dark.jpg',
+    alt: 'Psalm 23 in the Bible reader, with verse 1 highlighted gold and verse 4 highlighted rose with a note',
+    title: 'Read and mark',
+    desc: 'Highlight in four colours and keep notes right under the verse.',
   },
   {
-    icon: Share2,
-    title: 'Streaks, reminders, sharing',
-    desc: 'A daily streak to keep you coming back, gentle morning, afternoon and night reminders, and verse cards to share.',
+    src: '/screens/plans-light.jpg',
+    dark: '/screens/plans-dark.jpg',
+    alt: 'Reading Plans screen showing Psalms in 30 Days, day 4, with Psalms 16 to 20 to read today',
+    title: 'Follow a plan',
+    desc: 'Today’s chapters, ticked off as you read them.',
+  },
+  {
+    src: '/screens/pins-light.jpg',
+    alt: 'Pins screen listing saved verses from Psalm 23 with a note',
+    title: 'Keep what speaks',
+    desc: 'Every highlight, note and pin in one place.',
+  },
+  {
+    src: '/screens/war-light.jpg',
+    alt: 'The War Room: a grid of battles such as fear, lust and depression, each with its scriptures',
+    title: 'Fight with the Word',
+    desc: 'Scriptures, declarations and prayers for each battle.',
+  },
+  {
+    src: '/screens/streak.jpg',
+    alt: 'Daily streak card with a week of days and a Continue button',
+    title: 'Come back daily',
+    desc: 'A gentle streak, shown once a day when you open the app.',
   },
 ]
 
@@ -87,11 +122,11 @@ export default function HomePage() {
         <div className="relative mx-auto w-full max-w-[290px]">
           <div aria-hidden="true" className="absolute -inset-10 rounded-full bg-gold/15 blur-3xl" />
           <picture>
-            <source srcSet="/screens/welcome-dark.jpg" media="(prefers-color-scheme: dark)" />
+            <source srcSet="/screens/home-dark.jpg" media="(prefers-color-scheme: dark)" />
             <Image
-              src="/screens/welcome-light.jpg"
-              alt="Hagah's opening screen with Joshua 1:8"
-              width={600}
+              src="/screens/home-light.jpg"
+              alt="Hagah's Home screen: today's verse, Psalm 139:10, with a declaration to speak aloud"
+              width={599}
               height={1304}
               priority
               className="relative rounded-[2.5rem] border border-line shadow-2xl"
@@ -139,8 +174,40 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Screens */}
+      <section id="screens" className="scroll-mt-24 border-y border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-4 py-24 md:px-6">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Inside the app</p>
+            <h2 className="mt-4 font-serif text-4xl font-semibold md:text-5xl">Quiet pages, made for reading</h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">
+              White and gold by day, black and gold by night. Nothing to get in the way of the Word.
+            </p>
+          </div>
+          <ul className="-mx-4 mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-6 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 lg:grid-cols-5">
+            {screens.map((s) => (
+              <li key={s.src} className="w-[62vw] max-w-[260px] shrink-0 snap-center md:w-auto md:max-w-none">
+                <picture>
+                  {s.dark && <source srcSet={s.dark} media="(prefers-color-scheme: dark)" />}
+                  <Image
+                    src={s.src}
+                    alt={s.alt}
+                    width={599}
+                    height={1304}
+                    sizes="(min-width: 1024px) 220px, (min-width: 768px) 30vw, 62vw"
+                    className="w-full rounded-[1.75rem] border border-line shadow-xl"
+                  />
+                </picture>
+                <h3 className="mt-5 font-serif text-xl font-semibold">{s.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{s.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Promise */}
-      <section className="mx-auto max-w-6xl px-4 pb-24 md:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-24 md:px-6">
         <div className="grid gap-5 md:grid-cols-3">
           {[
             ['Free', 'No subscription, no paywall, no premium tier.'],

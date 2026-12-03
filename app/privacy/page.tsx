@@ -20,7 +20,7 @@ export default function PrivacyPage() {
     <ProsePage
       eyebrow="Privacy Policy"
       title="What you meditate on is between you and God"
-      intro={<p className="text-sm">Last updated: 29 November 2026</p>}
+      intro={<p className="text-sm">Last updated: 3 December 2026</p>}
       sections={[
         {
           title: 'The short version',
@@ -34,6 +34,7 @@ export default function PrivacyPage() {
             <ul key="l">
               <li>Your daily streak</li>
               <li>Verse highlights, notes and pins</li>
+              <li>Your reading plan and which chapters you have ticked off</li>
               <li>Where you stopped reading, and your reading settings such as text size</li>
               <li>The name you enter in the War Room, if you enter one</li>
               <li>Your reminder times, theme choice and whether you have finished the welcome screens</li>
@@ -56,7 +57,13 @@ export default function PrivacyPage() {
         {
           title: 'Notifications',
           body: [
-            'If you turn on reminders, Hagah schedules them on your phone. They are not sent from a server, and you can switch them off in the app or in your phone’s settings at any time.',
+            'If you turn on reminders, Hagah schedules them on your phone. They are not sent from a server, and you can switch them off in the app or in your phone’s settings at any time. Each reminder shows that day’s verse, which is taken from inside the app.',
+          ],
+        },
+        {
+          title: 'Home-screen widget',
+          body: [
+            'If you add the Verse of the Day widget, Hagah gives it the day’s verse from inside the app. The widget shows only that verse and its reference, and it sends nothing anywhere.',
           ],
         },
         {
